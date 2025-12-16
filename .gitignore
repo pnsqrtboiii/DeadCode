@@ -1,5 +1,6 @@
 # Dependencies
 node_modules/
+.deadcode/
 
 # Environment
 .env
@@ -8,6 +9,9 @@ node_modules/
 *.db
 *.db-shm
 *.db-wal
+
+# Reports
+report*.json
 
 # Logs
 logs/
