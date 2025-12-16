@@ -1,0 +1,38 @@
+{
+  "name": "deadcode-tool",
+  "version": "1.0.0",
+  "description": "Global AST-based dead code analyzer and cleaner for JavaScript/JSX",
+  "main": "lib/cli.js",
+  "bin": {
+    "deadcode": "./bin/deadcode"
+  },
+  "scripts": {
+    "start": "node --max-old-space-size=4096 lib/cli.js"
+  },
+  "keywords": [
+    "dead-code",
+    "static-analysis",
+    "javascript",
+    "cleanup",
+    "ast"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "@babel/generator": "^7.23.0",
+    "@babel/parser": "^7.23.0",
+    "@babel/traverse": "^7.23.0",
+    "@babel/types": "^7.23.0",
+    "boxen": "^7.0.0",
+    "chalk": "^4.1.2",
+    "cli-table3": "^0.6.3",
+    "glob": "^10.3.10",
+    "inquirer": "^8.2.6",
+    "micromatch": "^4.0.8",
+    "ora": "^6.3.1",
+    "yargs": "^17.7.2"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

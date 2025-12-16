@@ -1,0 +1,9 @@
+#!/usr/bin/env node
+
+// Deadcode CLI Tool - Global Entry Point
+// Increase memory limit for large projects
+if (!process.env.NODE_OPTIONS) {
+  process.env.NODE_OPTIONS = '--max-old-space-size=4096';
+}
+
+require('../lib/cli').run();

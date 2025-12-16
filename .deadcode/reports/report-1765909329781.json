@@ -1,0 +1,327 @@
+{
+  "metadata": {
+    "generatedAt": "2025-12-16T18:22:09.777Z",
+    "entryPoints": [
+      "/home/delibowlen/Schreibtisch/DeadCode/lib/cli.js"
+    ],
+    "totalFiles": 7,
+    "analyzedFiles": 7,
+    "filesWithErrors": 0,
+    "analysisDuration": 249,
+    "stats": {
+      "startTime": 1765909329531,
+      "endTime": 1765909329780,
+      "filesScanned": 7,
+      "filesParsed": 7,
+      "errors": 0,
+      "memoryUsage": [
+        30751888,
+        48147352,
+        48249504
+      ]
+    },
+    "memoryPeak": 48249504,
+    "savedAt": "2025-12-16T18:22:09.781Z",
+    "reportPath": ".deadcode/reports/report-1765909329781.json"
+  },
+  "unusedFiles": [
+    {
+      "path": "test-unused.js",
+      "size": 184,
+      "reason": "Not reachable from entry points"
+    }
+  ],
+  "unusedExports": [],
+  "unusedImports": [],
+  "unusedFunctions": [
+    {
+      "file": "test-unused.js",
+      "name": "unusedFunction",
+      "type": "function",
+      "kind": "function",
+      "location": {
+        "start": {
+          "line": 6,
+          "column": 9,
+          "index": 91
+        },
+        "end": {
+          "line": 6,
+          "column": 23,
+          "index": 105
+        },
+        "filename": "/home/delibowlen/Schreibtisch/DeadCode/test-unused.js",
+        "identifierName": "unusedFunction"
+      }
+    }
+  ],
+  "unusedVariables": [
+    {
+      "file": "test-unused.js",
+      "name": "unused1",
+      "type": "variable",
+      "kind": "const",
+      "location": {
+        "start": {
+          "line": 2,
+          "column": 6,
+          "index": 24
+        },
+        "end": {
+          "line": 2,
+          "column": 13,
+          "index": 31
+        },
+        "filename": "/home/delibowlen/Schreibtisch/DeadCode/test-unused.js",
+        "identifierName": "unused1"
+      }
+    },
+    {
+      "file": "test-unused.js",
+      "name": "unused2",
+      "type": "variable",
+      "kind": "let",
+      "location": {
+        "start": {
+          "line": 3,
+          "column": 4,
+          "index": 42
+        },
+        "end": {
+          "line": 3,
+          "column": 11,
+          "index": 49
+        },
+        "filename": "/home/delibowlen/Schreibtisch/DeadCode/test-unused.js",
+        "identifierName": "unused2"
+      }
+    },
+    {
+      "file": "test-unused.js",
+      "name": "unused3",
+      "type": "variable",
+      "kind": "var",
+      "location": {
+        "start": {
+          "line": 4,
+          "column": 4,
+          "index": 65
+        },
+        "end": {
+          "line": 4,
+          "column": 11,
+          "index": 72
+        },
+        "filename": "/home/delibowlen/Schreibtisch/DeadCode/test-unused.js",
+        "identifierName": "unused3"
+      }
+    },
+    {
+      "file": "lib/utils.js",
+      "name": "os",
+      "type": "variable",
+      "kind": "const",
+      "location": {
+        "start": {
+          "line": 3,
+          "column": 6,
+          "index": 71
+        },
+        "end": {
+          "line": 3,
+          "column": 8,
+          "index": 73
+        },
+        "filename": "/home/delibowlen/Schreibtisch/DeadCode/lib/utils.js",
+        "identifierName": "os"
+      }
+    },
+    {
+      "file": "lib/utils.js",
+      "name": "test1",
+      "type": "variable",
+      "kind": "var",
+      "location": {
+        "start": {
+          "line": 5,
+          "column": 4,
+          "index": 96
+        },
+        "end": {
+          "line": 5,
+          "column": 9,
+          "index": 101
+        },
+        "filename": "/home/delibowlen/Schreibtisch/DeadCode/lib/utils.js",
+        "identifierName": "test1"
+      }
+    },
+    {
+      "file": "lib/cli.js",
+      "name": "fs",
+      "type": "variable",
+      "kind": "const",
+      "location": {
+        "start": {
+          "line": 4,
+          "column": 6,
+          "index": 57
+        },
+        "end": {
+          "line": 4,
+          "column": 8,
+          "index": 59
+        },
+        "filename": "/home/delibowlen/Schreibtisch/DeadCode/lib/cli.js",
+        "identifierName": "fs"
+      }
+    },
+    {
+      "file": "lib/cli.js",
+      "name": "boxen",
+      "type": "variable",
+      "kind": "const",
+      "location": {
+        "start": {
+          "line": 9,
+          "column": 6,
+          "index": 235
+        },
+        "end": {
+          "line": 9,
+          "column": 11,
+          "index": 240
+        },
+        "filename": "/home/delibowlen/Schreibtisch/DeadCode/lib/cli.js",
+        "identifierName": "boxen"
+      }
+    },
+    {
+      "file": "lib/analyzer.js",
+      "name": "isConst",
+      "type": "variable",
+      "kind": "const",
+      "location": {
+        "start": {
+          "line": 416,
+          "column": 14,
+          "index": 12254
+        },
+        "end": {
+          "line": 416,
+          "column": 21,
+          "index": 12261
+        },
+        "filename": "/home/delibowlen/Schreibtisch/DeadCode/lib/analyzer.js",
+        "identifierName": "isConst"
+      }
+    },
+    {
+      "file": "lib/analyzer.js",
+      "name": "isLet",
+      "type": "variable",
+      "kind": "const",
+      "location": {
+        "start": {
+          "line": 417,
+          "column": 14,
+          "index": 12303
+        },
+        "end": {
+          "line": 417,
+          "column": 19,
+          "index": 12308
+        },
+        "filename": "/home/delibowlen/Schreibtisch/DeadCode/lib/analyzer.js",
+        "identifierName": "isLet"
+      }
+    },
+    {
+      "file": "lib/analyzer.js",
+      "name": "isVar",
+      "type": "variable",
+      "kind": "const",
+      "location": {
+        "start": {
+          "line": 418,
+          "column": 14,
+          "index": 12348
+        },
+        "end": {
+          "line": 418,
+          "column": 19,
+          "index": 12353
+        },
+        "filename": "/home/delibowlen/Schreibtisch/DeadCode/lib/analyzer.js",
+        "identifierName": "isVar"
+      }
+    },
+    {
+      "file": "lib/analyzer.js",
+      "name": "isSetter",
+      "type": "variable",
+      "kind": "const",
+      "location": {
+        "start": {
+          "line": 449,
+          "column": 20,
+          "index": 13586
+        },
+        "end": {
+          "line": 449,
+          "column": 28,
+          "index": 13594
+        },
+        "filename": "/home/delibowlen/Schreibtisch/DeadCode/lib/analyzer.js",
+        "identifierName": "isSetter"
+      }
+    }
+  ],
+  "unusedStates": [],
+  "unusedClasses": [
+    {
+      "file": "test-unused.js",
+      "name": "UnusedClass",
+      "type": "class",
+      "kind": "class",
+      "location": {
+        "start": {
+          "line": 10,
+          "column": 6,
+          "index": 150
+        },
+        "end": {
+          "line": 10,
+          "column": 17,
+          "index": 161
+        },
+        "filename": "/home/delibowlen/Schreibtisch/DeadCode/test-unused.js",
+        "identifierName": "UnusedClass"
+      }
+    }
+  ],
+  "unusedParameters": [
+    {
+      "file": "lib/cleaner.js",
+      "name": "key",
+      "type": "parameter",
+      "kind": "param",
+      "location": {
+        "start": {
+          "line": 76,
+          "column": 49,
+          "index": 1945
+        },
+        "end": {
+          "line": 76,
+          "column": 52,
+          "index": 1948
+        },
+        "filename": "/home/delibowlen/Schreibtisch/DeadCode/lib/cleaner.js",
+        "identifierName": "key"
+      }
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "generatedAt": "2025-12-16T18:10:42.255Z",
+    "entryPoints": [
+      "/home/delibowlen/Schreibtisch/DeadCode/lib/cli.js"
+    ],
+    "totalFiles": 6,
+    "analyzedFiles": 6,
+    "filesWithErrors": 0,
+    "analysisDuration": 232,
+    "stats": {
+      "startTime": 1765908642024,
+      "endTime": 1765908642256,
+      "filesScanned": 6,
+      "filesParsed": 6,
+      "errors": 0,
+      "memoryUsage": [
+        30696376,
+        44894392,
+        45190248
+      ]
+    },
+    "memoryPeak": 45190248,
+    "savedAt": "2025-12-16T18:10:42.257Z",
+    "reportPath": ".deadcode/reports/report-1765908642256.json"
+  },
+  "unusedFiles": [],
+  "unusedExports": [],
+  "unusedImports": [],
+  "unusedFunctions": [],
+  "unusedVariables": [],
+  "unusedStates": [],
+  "unusedClasses": [],
+  "unusedParameters": [],
+  "warnings": [],
+  "errors": []
+}

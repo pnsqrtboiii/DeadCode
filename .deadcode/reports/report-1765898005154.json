@@ -1,0 +1,38 @@
+{
+  "metadata": {
+    "generatedAt": "2025-12-16T15:13:25.152Z",
+    "entryPoints": [
+      "/home/delibowlen/Schreibtisch/DeadCode/lib/cli.js"
+    ],
+    "totalFiles": 7,
+    "analyzedFiles": 7,
+    "filesWithErrors": 0,
+    "memoryPeak": 39540984,
+    "analysisDuration": 178,
+    "stats": {
+      "startTime": 1765898004975,
+      "endTime": 1765898005153,
+      "filesScanned": 7,
+      "filesParsed": 7,
+      "errors": 0,
+      "memoryUsage": [
+        25103960,
+        39245688,
+        39540984
+      ]
+    },
+    "savedAt": "2025-12-16T15:13:25.169Z",
+    "reportPath": ".deadcode/reports/report-1765898005154.json"
+  },
+  "unusedFiles": [
+    {
+      "path": "config/defaults.js",
+      "size": 2159,
+      "reason": "Not reachable from entry points"
+    }
+  ],
+  "unusedExports": [],
+  "unusedImports": [],
+  "warnings": [],
+  "errors": []
+}
