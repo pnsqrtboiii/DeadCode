@@ -144,5 +144,46 @@ module.exports = {
   },
   
   // Debug settings
-  debug: false
+  debug: false,
+
+  // Structure analysis settings
+structure: {
+  enabled: true,
+  minFilesForAnalysis: 10,
+  clusterDetection: {
+    algorithm: 'similarity',
+    minSimilarity: 0.6,
+    minClusterSize: 2,
+    maxClusterSize: 20
+  },
+  problemDetection: {
+    featureSplit: {
+      enabled: true,
+      maxDirectories: 2,
+      minFiles: 3
+    },
+    layerViolations: {
+      enabled: true,
+      layers: ['domain', 'application', 'infrastructure', 'ui']
+    },
+    utilitySprawl: {
+      enabled: true,
+      usageThreshold: 0.3 // 30%
+    },
+    godFolders: {
+      enabled: true,
+      maxFiles: 20,
+      minCohesion: 0.3
+    }
+  },
+  optimization: {
+    createFeatures: true,
+    featuresPath: 'src/features',
+    createShared: true,
+    sharedPath: 'src/shared',
+    backup: true,
+    updateImports: true,
+    dryRunByDefault: true
+  }
+}
 };

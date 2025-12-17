@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeadCode Terminal UI</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@300;400;600&display=swap"
+    />
+  </head>
+  <body>
+    <!-- Matrix Rain Background -->
+    <canvas id="matrix"></canvas>
+
+    <!-- Main Container -->
+    <div class="terminal-container">
+      <!-- Header -->
+      <div class="terminal-header">
+        <div class="header-left">
+          <span class="logo">🧹</span>
+          <h1 class="title">DEADCODE ANALYZER</h1>
+          <span class="status" id="status">●</span>
+        </div>
+        <div class="header-right">
+          <div class="project-info-header">
+            <i class="fas fa-folder"></i>
+            <span class="project" id="projectPath" title="/path/to/project"
+              >/current/project</span
+            >
+          </div>
+          <div class="header-actions">
+            <button class="btn-icon" id="btnRefresh" title="Refresh">
+              <i class="fas fa-sync-alt"></i>
+            </button>
+            <button
+              class="btn-icon btn-danger"
+              id="btnShutdown"
+              title="Shutdown"
+            >
+              <i class="fas fa-power-off"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="terminal-main">
+        <!-- Sidebar -->
+        <div class="terminal-sidebar">
+          <!-- Quick Actions -->
+          <div class="sidebar-section">
+            <h3><i class="fas fa-bolt"></i> QUICK ACTIONS</h3>
+            <div class="action-buttons">
+              <button class="btn-action btn-primary" data-command="analyze">
+                <i class="fas fa-search"></i> Analyze
+              </button>
+              <button class="btn-action btn-secondary" data-command="structure">
+                <i class="fas fa-sitemap"></i> Structure
+              </button>
+              <button class="btn-action btn-warning" data-command="dry-run">
+                <i class="fas fa-eye"></i> Preview
+              </button>
+              <button class="btn-action btn-danger" data-command="apply">
+                <i class="fas fa-broom"></i> Clean
+              </button>
+            </div>
+          </div>
+
+          <!-- Project Stats -->
+          <div class="sidebar-section">
+            <h3><i class="fas fa-chart-line"></i> PROJECT STATS</h3>
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-info">
+                  <div class="stat-value" id="fileCount">0</div>
+                  <div class="stat-label">Files</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-info">
+                  <div class="stat-value" id="projectSize">0 KB</div>
+                  <div class="stat-label">Size</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Analysis Results -->
+          <div class="sidebar-section">
+            <h3><i class="fas fa-exclamation-triangle"></i> FINDINGS</h3>
+            <div class="findings-list">
+              <div class="finding-item">
+                <i class="fas fa-file"></i>
+                <span class="finding-label">Unused Files</span>
+                <span class="finding-value" id="statUnusedFiles">0</span>
+              </div>
+              <div class="finding-item">
+                <i class="fas fa-arrow-up"></i>
+                <span class="finding-label">Dead Exports</span>
+                <span class="finding-value" id="statDeadExports">0</span>
+              </div>
+              <div class="finding-item">
+                <i class="fas fa-arrow-down"></i>
+                <span class="finding-label">Dead Imports</span>
+                <span class="finding-value" id="statDeadImports">0</span>
+              </div>
+              <div class="finding-item">
+                <i class="fas fa-code"></i>
+                <span class="finding-label">Unused Code</span>
+                <span class="finding-value" id="statUnusedCode">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="terminal-content">
+          <!-- Tabs Navigation -->
+          <div class="tabs-nav">
+            <div class="tabs">
+              <button class="tab" data-tab="analysis">
+                <i class="fas fa-search"></i> Analysis
+              </button>
+              <button class="tab" data-tab="files">
+                <i class="fas fa-folder"></i> Files
+              </button>
+              <button class="tab" data-tab="structure">
+                <i class="fas fa-sitemap"></i> Structure
+              </button>
+              <button class="tab" data-tab="terminal">
+                <i class="fas fa-terminal"></i> Terminal
+              </button>
+            </div>
+            <div class="tab-actions">
+              <button class="btn-small" id="btnExport">
+                <i class="fas fa-download"></i> Export
+              </button>
+            </div>
+          </div>
+
+          <!-- Analysis Tab -->
+          <div class="tab-content" id="tab-analysis">
+            <div class="analysis-container">
+              <div class="analysis-header">
+                <h3><i class="fas fa-chart-bar"></i> Code Analysis</h3>
+                <div class="analysis-actions">
+                  <button class="btn-primary" id="btnRunAnalysis">
+                    <i class="fas fa-play"></i> Run Analysis
+                  </button>
+                  <button class="btn-secondary" id="btnLoadReport">
+                    <i class="fas fa-folder-open"></i> Load Report
+                  </button>
+                </div>
+              </div>
+              <div class="analysis-results" id="analysisResults">
+                <div class="empty-state">
+                  <i class="fas fa-microscope fa-3x"></i>
+                  <h4>No Analysis Results</h4>
+                  <p>Run an analysis to find dead code in your project</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Files Tab -->
+          <div class="tab-content" id="tab-files">
+            <div class="file-browser">
+              <div class="file-browser-header">
+                <div class="file-path">
+                  <i class="fas fa-folder"></i>
+                  <span id="currentDir">/</span>
+                </div>
+                <div class="file-actions">
+                  <button class="btn-small" id="btnGoUp" title="Go up">
+                    <i class="fas fa-level-up-alt"></i>
+                  </button>
+                  <button
+                    class="btn-small"
+                    id="btnRefreshFiles"
+                    title="Refresh"
+                  >
+                    <i class="fas fa-sync-alt"></i>
+                  </button>
+                  <button
+                    class="btn-small"
+                    id="btnTogglePreview"
+                    title="Toggle preview"
+                  >
+                    <i class="fas fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="file-browser-content">
+                <!-- Linke Seite: Dateiliste -->
+                <div class="file-list-container" id="fileListContainer">
+                  <div class="file-list-header">
+                    <h4><i class="fas fa-files"></i> Files</h4>
+                    <span class="file-count" id="fileCountBadge">0 items</span>
+                  </div>
+                  <div class="file-list" id="fileList">
+                    <div class="loading">
+                      <i class="fas fa-spinner fa-spin"></i> Loading files...
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Rechte Seite: Dateivorschau (nur wenn Datei ausgewählt) -->
+                <div class="file-preview-container" id="filePreviewContainer">
+                  <div class="file-preview-header">
+                    <h4><i class="fas fa-file-code"></i> Preview</h4>
+                    <button
+                      class="btn-small"
+                      id="btnClosePreview"
+                      title="Close preview"
+                    >
+                      <i class="fas fa-times"></i>
+                    </button>
+                  </div>
+                  <div class="file-preview-content" id="filePreviewContent">
+                    <div class="preview-placeholder">
+                      <i class="fas fa-file-alt fa-2x"></i>
+                      <p>Select a file to preview</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Structure Tab -->
+          <div class="tab-content" id="tab-structure">
+            <div class="structure-container">
+              <div class="structure-header">
+                <h3><i class="fas fa-code-branch"></i> Repository Structure</h3>
+                <div class="structure-actions">
+                  <button class="btn-primary" id="btnAnalyzeStructure">
+                    <i class="fas fa-sitemap"></i> Analyze Structure
+                  </button>
+                  <button class="btn-secondary" id="btnViewProposed">
+                    <i class="fas fa-eye"></i> View Proposed
+                  </button>
+                </div>
+              </div>
+              <div class="structure-viewer">
+                <div class="structure-panels">
+                  <div class="structure-panel">
+                    <h4>
+                      <i class="fas fa-folder-tree"></i> Current Structure
+                    </h4>
+                    <div class="structure-content">
+                      <pre class="ascii-tree" id="currentTree">
+Run analysis to view structure</pre
+                      >
+                    </div>
+                  </div>
+                  <div class="structure-panel">
+                    <h4><i class="fas fa-lightbulb"></i> Proposed Structure</h4>
+                    <div class="structure-content">
+                      <pre class="ascii-tree" id="proposedTree">
+Analyze structure to see suggestions</pre
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="structure-problems">
+                  <h4>
+                    <i class="fas fa-exclamation-triangle"></i> Structural
+                    Issues
+                  </h4>
+                  <div class="problems-list" id="problemsList">
+                    <div class="empty-state">No structural issues found</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Terminal Tab -->
+          <div class="tab-content" id="tab-terminal">
+            <div class="terminal-tab">
+              <div class="terminal-output" id="terminalOutput">
+                <div class="output-line welcome">
+                  <span class="ascii-art">
+                    ╔══════════════════════════════════════════╗ ║ 🧹 DeadCode
+                    Terminal Interface v1.0 ║
+                    ╚══════════════════════════════════════════╝
+                  </span>
+                </div>
+                <div class="output-line">
+                  <span class="log-info"
+                    >Type commands below or use the UI controls</span
+                  >
+                </div>
+              </div>
+              <div class="terminal-input-minimal">
+                <div class="input-line">
+                  <span class="prompt">$</span>
+                  <input
+                    type="text"
+                    id="terminalInput"
+                    class="terminal-cmd"
+                    placeholder="Type command (help, analyze, tree, etc.)"
+                    autocomplete="off"
+                  />
+                  <button class="btn-small" id="btnSendCommand">
+                    <i class="fas fa-paper-plane"></i>
+                  </button>
+                  <!-- Suggestions hinzufügen -->
+                  <div class="input-suggestions" id="suggestions"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="terminal-footer">
+        <div class="footer-left">
+          <span class="footer-item">
+            <i class="fas fa-code-branch"></i>
+            <span>DeadCode v1.0</span>
+          </span>
+          <span class="footer-item">
+            <i class="fas fa-cogs"></i>
+            <span id="serverStatus"
+              >Server: localhost:<span id="serverPortFooter">3000</span></span
+            >
+          </span>
+        </div>
+        <div class="footer-right">
+          <span class="footer-item">
+            <i class="fas fa-user"></i>
+            <span>Ready</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fehlende Modals hinzufügen -->
+    <div class="modal" id="shutdownModal">
+      <div class="modal-content">
+        <h3><i class="fas fa-power-off"></i> SHUTDOWN SERVER</h3>
+        <p>Are you sure you want to shutdown the Terminal UI?</p>
+        <p class="modal-warning">
+          This will stop the server and close this window.
+        </p>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" id="btnCancelShutdown">
+            Cancel
+          </button>
+          <button class="btn btn-danger" id="btnConfirmShutdown">
+            SHUTDOWN
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="progressModal">
+      <div class="modal-content">
+        <h3 id="progressTitle">Processing...</h3>
+        <div class="progress-container">
+          <div class="progress-bar">
+            <div
+              class="progress-fill"
+              id="progressFill"
+              style="width: 0%"
+            ></div>
+          </div>
+          <div class="progress-text" id="progressText">0%</div>
+        </div>
+        <div class="progress-logs" id="progressLogs"></div>
+        <button class="btn btn-secondary" id="btnCancelProgress">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="ascii-art.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

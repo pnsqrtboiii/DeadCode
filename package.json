@@ -7,14 +7,18 @@
     "deadcode": "./bin/deadcode"
   },
   "scripts": {
-    "start": "node --max-old-space-size=4096 lib/cli.js"
+    "start": "node --max-old-space-size=4096 lib/cli.js",
+    "terminal": "node lib/cli.js html",
+    "dev:terminal": "nodemon lib/cli.js html --verbose"
   },
   "keywords": [
     "dead-code",
     "static-analysis",
     "javascript",
     "cleanup",
-    "ast"
+    "ast",
+    "terminal-ui",
+    "hacker-tool"
   ],
   "author": "Your Name",
   "license": "MIT",
@@ -26,13 +30,18 @@
     "boxen": "^7.0.0",
     "chalk": "^4.1.2",
     "cli-table3": "^0.6.3",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
     "glob": "^10.3.10",
     "inquirer": "^8.2.6",
     "micromatch": "^4.0.8",
     "ora": "^6.3.1",
     "yargs": "^17.7.2"
   },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
   "engines": {
-    "node": ">=14.0.0"
+    "node": ">=16.0.0"
   }
 }
